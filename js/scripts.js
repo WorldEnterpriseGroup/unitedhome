@@ -226,3 +226,32 @@
 		
 		
 })(jQuery);
+
+// LAZY BACKGROUND VIDEO
+// The faint background video sits far below the fold. Start fetching it when its section is
+// about to scroll into view instead of competing with the first screen for bandwidth.
+(function() {
+	var videos = document.querySelectorAll('video[data-src]');
+	function load(video) {
+		video.src = video.getAttribute('data-src');
+		video.removeAttribute('data-src');
+		var started = video.play();
+		if (started && typeof started.catch === 'function') {
+			started.catch(function() { /* autoplay refused by the browser: the poster-less video just stays paused */ });
+		}
+	}
+	if (!('IntersectionObserver' in window)) {
+		Array.prototype.forEach.call(videos, load);
+		return;
+	}
+	var observer = new IntersectionObserver(function(entries) {
+		entries.forEach(function(entry) {
+			if (entry.isIntersecting) {
+				observer.unobserve(entry.target);
+				load(entry.target);
+			}
+		});
+	}, { rootMargin: '800px 0px' });
+	Array.prototype.forEach.call(videos, function(video) { observer.observe(video); });
+})();
+
