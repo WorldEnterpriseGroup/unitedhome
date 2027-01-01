@@ -11,26 +11,6 @@
 		
 		
 		
-	// CONTACT FORM INPUT LABEL
-		function checkForInput(element) {
-			  const $label = $(element).siblings('span');
-			  if ($(element).val().length > 0) {
-				$label.addClass('label-up');
-			  } else {
-				$label.removeClass('label-up');
-			  }
-		}
-
-		$('input, textarea').each(function(e) {
-			  checkForInput(this);
-		});
-
-		$('input, textarea').on('change keyup', function(e) {
-			  checkForInput(this);  
-		});
-		
-		
-		
 	// TOOLTIP
 		$('[data-toggle="tooltip"]').tooltip()
 		
